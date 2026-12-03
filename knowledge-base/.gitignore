@@ -1,0 +1,8 @@
+node_modules/
+.fastembed_cache/
+.llmwiki/state.json
+.llmwiki/lock
+.llmwiki/embeddings.json
+.llmwiki/candidates/
+__pycache__/
+*.pyc

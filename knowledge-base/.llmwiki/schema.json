@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "description": "STRUCTURAL schema only — governs wiki/ page kinds and wikilink structure. Epistemic state (confidence tier, settlement, framing) lives in claims/ frontmatter, NOT here. Do not add domain-confidence fields to this file.",
+  "pageKinds": ["concept", "entity", "comparison", "overview"],
+  "minWikilinks": 1,
+  "requireSummary": true,
+  "requireSources": true
+}

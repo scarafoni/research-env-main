@@ -1,0 +1,16 @@
+# factbase scope guard
+#
+# factbase MUST only scan claims/. It injects `<!-- factbase:HEXID -->` headers
+# into the files it scans. If it ever descends into sources/ or wiki/, those
+# mutations re-trigger llmwiki's whole-file SHA-256 recompile → write-war.
+#
+# Operational rule: always invoke factbase with working scope pinned to claims/.
+# This ignore file is defense-in-depth against an accidental repo-root scan.
+
+sources/
+wiki/
+.llmwiki/
+drafts/
+delivery-doc/
+node_modules/
+.git/

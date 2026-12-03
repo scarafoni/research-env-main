@@ -1,0 +1,57 @@
+# Factbase perspective — tells agents what this knowledge base is about
+
+# What this knowledge base focuses on
+# Examples:
+#   focus: Mycology field research and species identification
+#   focus: Ancient Mediterranean civilizations and trade routes
+#   focus: Customer relationship intelligence for solutions architects
+# focus: <your domain here>
+
+# Allowed document types (derived from folder names)
+# Examples for different domains:
+#   allowed_types: [species, habitat, region]           # biology
+#   allowed_types: [civilization, event, artifact]       # history
+#   allowed_types: [person, company, project]            # business
+
+# Link detection mode: 'fuzzy' (default) or 'exact'
+# Fuzzy adds normalized matching (diacritics, prefix stripping like St./Mt.)
+# link_match_mode: fuzzy
+
+# Output format (optional — omit for factbase defaults)
+# format:
+#   preset: obsidian   # shorthand for all obsidian-friendly settings
+#   link_style: wikilink   # wikilink | markdown | factbase
+#   frontmatter: true      # YAML frontmatter with type, tags, dates
+#   inline_links: true     # [[Entity Name]] in body text
+#   id_placement: frontmatter  # factbase ID in YAML frontmatter
+
+# Review quality settings
+# review:
+#   stale_days: 180
+#   required_fields:
+#     species: [classification, habitat, edibility]
+#     civilization: [period, region, key_figures]
+#     person: [current_role, location]
+#   source_types:
+#     web:      { stale_days: 180 }
+#     book:     { stale_days: never }
+#     rfc:      { stale_days: never }
+#     slack:    { stale_days: 90 }
+#     email:    { stale_days: 90 }
+
+# Domain-specific citation patterns (tier-1 validation)
+# Citations matching any pattern pass without a weak-source question.
+# citation_patterns:
+#   - name: catalog_number
+#     pattern: '[A-Z]{1,3}[- ]?\d+'
+#     description: Record label catalog numbers (e.g., CL 1355, SD 1361)
+#   - name: section_ref
+#     pattern: '\w+ \d+:\d+'
+#     description: Named section references in Word N:N format (e.g., Code 12:5, Title 42:1983)
+
+# Suppress specific question types for this repository.
+# Use for canonical-source KBs where certain question types are structurally
+# inapplicable (e.g., scripture, standards, legal codes, RFCs).
+# Valid types: temporal, missing, ambiguous, precision, stale, conflict, duplicate, corruption, weak-source
+# review:
+#   suppress_question_types: [temporal]   # no @t[] questions for canon-text KBs

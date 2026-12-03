@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "review": {
+    "hold": ["schema-violating", "provenance-violating"],
+    "lowConfidenceThreshold": 0.5,
+    "treatMissingConfidenceAs": "low"
+  }
+}

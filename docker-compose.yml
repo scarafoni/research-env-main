@@ -1,0 +1,24 @@
+services:
+  grobid:
+    image: lfoppiano/grobid:0.8.0
+    ports:
+      - "8070:8070"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8070/api/isalive"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    restart: unless-stopped
+
+  paper-search:
+    build: .
+    command: ["research", "serve", "--host", "0.0.0.0", "--port", "8003"]
+    ports:
+      - "8003:8003"
+    env_file:
+      - .env
+    environment:
+      - HOST=0.0.0.0
+      - PORT=8003
+    restart: unless-stopped
