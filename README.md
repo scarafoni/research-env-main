@@ -111,17 +111,66 @@ tests/               pytest suite
 
 ## Research skills
 
-The repository includes two portable research workflows in `.agents/skills/`:
+The repository includes portable research workflows in `.agents/skills/`:
 
 | Skill | Use it for | Codex | OpenCode |
 |---|---|---|---|
 | `research` | One bounded question | `$research` | `@research` or `/research` |
 | `deep-research` | A multi-part or contested question | `$deep-research` | `@deep-research` or `/deep-research` |
+| `aletheia` | Adversarial review of conflicted, biased, or unreliable sources | `$aletheia` | `@aletheia` |
 
-The OpenCode slash commands are defined under `.opencode/commands/`. Both
-workflows use the current project's evidence store and preserve its
-source-of-truth rules. Use `research` for a focused question and
-`deep-research` when a question needs broader, adversarial review.
+The first two OpenCode slash commands are defined under `.opencode/commands/`;
+all three skills are available through the shared `.agents/skills/` directory.
+Each skill explains how to use the current project's evidence store and
+preserve its source-of-truth rules. The research and deep-research workflows
+guide research and synthesis; Aletheia adds a structured provenance score,
+counterevidence search, red-team review, and a report review gate.
+
+To make a skill available in another project, link its directory into that
+project's `.agents/skills/` directory. For example, from the other project's
+root, link Aletheia with:
+
+```bash
+mkdir -p .agents/skills
+ln -s /path/to/research-env-main/.agents/skills/aletheia .agents/skills/aletheia
+```
+
+OpenCode also discovers skills from `.agents/skills/` and the Codex-compatible
+`$research`, `$deep-research`, and `$aletheia` invocation loads the corresponding
+skill in Codex. The project's own research instructions take precedence for
+where findings belong and how they are recorded.
+
+## Aletheia adversarial research
+
+Aletheia's canonical skill, references, and deterministic scoring and run
+helpers live in `.agents/skills/aletheia/`. Project workspaces can expose it
+through their own `.agents/skills/aletheia` entry; the Flock project on this
+machine links to this shared implementation.
+
+Open this project in Codex or OpenCode and invoke the `aletheia` skill
+(`$aletheia` in Codex or `@aletheia` in OpenCode). Give it a topic and any
+scope, sources, or audience guidance. Add `skip_review: true` to finish
+without a review round.
+
+```text
+Use Aletheia to compare the historical evidence for two specified religious
+claims. Use each tradition's primary texts and its strongest critics.
+```
+
+The workflow saves the source catalog, first-pass and revised provenance
+scores, red-team findings, tribunal verdicts, and a Markdown report in
+`.research/aletheia/runs/<run_id>/` inside the active project. To resume,
+give Aletheia that run directory. At the review gate, approve the report or
+give revision feedback. Each completed revision has its own report path.
+A failed revision leaves the previous report available.
+
+Aletheia uses available web or scholarly search tools and Python 3.10+ on
+Linux or macOS. It can run with a single agent. The
+[skill entry point](.agents/skills/aletheia/SKILL.md) explains its phases,
+artifact files, review process, and helper commands. Its provenance scorer
+applies documented evidence and funding rules, while the workflow searches
+for counterevidence, records red-team challenges, and keeps source claims,
+primary-record findings, and inferences distinct.
 
 ## Development
 

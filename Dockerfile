@@ -13,13 +13,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Install dependencies first for layer caching.
-COPY pyproject.toml ./
-RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir .
-
-# Copy the application and reinstall so console scripts resolve.
+# Copy everything first: pyproject declares package dirs (cli, paper_search, ...)
+# that must exist before `pip install .` resolves the build.
 COPY . .
-RUN pip install --no-cache-dir --no-deps -e .
+RUN pip install --no-cache-dir --upgrade pip && pip install --no-cache-dir .
 
 EXPOSE 8003
 

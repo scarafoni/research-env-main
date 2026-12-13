@@ -3,12 +3,8 @@ services:
     image: lfoppiano/grobid:0.8.0
     ports:
       - "8070:8070"
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8070/api/isalive"]
-      interval: 10s
-      timeout: 5s
-      retries: 10
-      start_period: 40s
+    # NOTE: the grobid image ships no curl/wget/python — an in-container healthcheck
+    # is impossible. Health is monitored host-side (dashboard + /api/isalive checks).
     restart: unless-stopped
 
   paper-search:
